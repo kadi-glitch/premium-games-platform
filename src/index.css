@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. القضاء على البياض من الجذور */
+:root {
+  background-color: #0B0C10; /* تأكيد لون الخلفية في الجذور */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* منع الخطوط البيضاء الناتجة عن اللمس الطويل في بعض المتصفحات */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* استخدام dvh لضمان ملء الشاشة ديناميكياً في الهواتف */
+  min-height: 100dvh; 
+  background-color: #0B0C10;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* جعل التدرج يبدأ من اللون الداكن تماماً */
+  background: linear-gradient(135deg, #0B0C10 0%, #0B0C10 50%, #1A1C23 100%);
+}
+
+/* 2. دعم الـ RTL */
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+/* 3. تعديل شريط التمرير (Scrollbar) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0C10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 10px;
+}
+
+/* 4. إضافات الجمالية الخاصة بك */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.pulse-gold {
+  animation: pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-gold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
